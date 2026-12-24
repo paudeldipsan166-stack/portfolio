@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Metadata -->
+    <title>Dipsan Paudel | Aspiring Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Dipsan Paudel, a B.Sc. CSIT student and aspiring full-stack developer from Nepal passionate about web development, AI, and machine learning."
+    />
+    <meta name="author" content="Dipsan Paudel" />
+    <meta name="theme-color" content="#09090b" />
+
+    <!-- Open Graph (looks great when shared on LinkedIn/Facebook/Discord) -->
+    <meta property="og:title" content="Dipsan Paudel | Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Building digital experiences through code. Explore projects, skills, and education."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts: Plus Jakarta Sans (headings), Inter (body), JetBrains Mono (code accents) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevents white flash before React loads when dark mode is saved -->
+    <script>
+      const savedTheme = localStorage.getItem('theme')
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark')
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
