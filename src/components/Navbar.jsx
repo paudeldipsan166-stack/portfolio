@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import { Menu, Moon, Sun, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { navLinks, profile } from '../data/portfoliodata'
+import ThemePullCord from './ThemePullCord'
 
 export default function Navbar({ theme, toggleTheme }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -115,27 +116,9 @@ export default function Navbar({ theme, toggleTheme }) {
           })}
         </ul>
 
-        {/* Right Controls: Theme Toggle + Mobile Menu Button */}
+        {/* Right Controls: Pull-Cord Theme Switch + Mobile Menu Button */}
         <div className="flex items-center gap-2">
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.92 }}
-            onClick={(event) => toggleTheme(event)}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border border-zinc-200 bg-white text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={theme}
-                initial={{ y: -12, opacity: 0, rotate: -45 }}
-                animate={{ y: 0, opacity: 1, rotate: 0 }}
-                exit={{ y: 12, opacity: 0, rotate: 45 }}
-                transition={{ duration: 0.18 }}
-              >
-                {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-              </motion.span>
-            </AnimatePresence>
-          </motion.button>
+          <ThemePullCord theme={theme} toggleTheme={toggleTheme} />
 
           <button
             type="button"

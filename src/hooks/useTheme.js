@@ -42,21 +42,30 @@ export function useTheme() {
     }
   }, [])
 
-  function toggleTheme(event) {
+  function toggleTheme(origin) {
     const nextTheme = theme === 'dark' ? 'light' : 'dark'
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches
 
     // Use native View Transitions API for a silky, perfectly synced radial wipe
-    // originating from the toggle button (zero mismatched element timings)
+    // originating from the pull knob / button (zero mismatched element timings)
     if (
       !prefersReducedMotion &&
       typeof document.startViewTransition === 'function'
     ) {
-      const rect = event?.currentTarget?.getBoundingClientRect?.()
-      const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 48
-      const y = rect ? rect.top + rect.height / 2 : 32
+      let x = window.innerWidth - 48
+      let y = 64
+
+      if (typeof origin?.x === 'number' && typeof origin?.y === 'number') {
+        x = origin.x
+        y = origin.y
+      } else if (origin?.currentTarget?.getBoundingClientRect) {
+        const rect = origin.currentTarget.getBoundingClientRect()
+        x = rect.left + rect.width / 2
+        y = rect.top + rect.height / 2
+      }
+
       const maxRadius = Math.hypot(
         Math.max(x, window.innerWidth - x),
         Math.max(y, window.innerHeight - y)
