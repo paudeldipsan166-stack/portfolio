@@ -1,6 +1,7 @@
 
+import { useRef } from 'react'
 import profilePhoto from '../assets/profile.jpeg'
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown, ArrowRight, Code2, Mail, MapPin, Sparkles } from 'lucide-react'
 import { profile } from '../data/portfoliodata'
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from './SocialIcons'
@@ -29,8 +30,18 @@ const fadeUp = {
 }
 
 export default function Hero() {
+  const sectionRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  })
+  // Subtle parallax depth as user scrolls down past the hero
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 48])
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 20])
+
   return (
     <section
+      ref={sectionRef}
       id="home"
       className="relative overflow-hidden py-16 sm:py-24 lg:flex lg:min-h-[calc(100vh-4rem)] lg:items-center lg:py-20"
     >
@@ -61,7 +72,7 @@ export default function Hero() {
       <div className="mx-auto w-full max-w-6xl px-6">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Introduction & Actions */}
-          <div className="lg:col-span-7">
+          <motion.div style={{ y: textY }} className="lg:col-span-7">
             {/* Availability Badge */}
             <motion.div
               {...fadeUp}
@@ -171,15 +182,46 @@ export default function Hero() {
                 })}
               </div>
             </motion.div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Profile Portrait Card */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            style={{ y: portraitY }}
             className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:ml-auto lg:mr-0"
           >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="relative"
+            >
+            {/* Delicate slow-rotating orbital arc echoing the DP logo */}
+            <motion.svg
+              aria-hidden="true"
+              viewBox="0 0 360 440"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+              className="pointer-events-none absolute -inset-7 -z-10 hidden h-[calc(100%+3.5rem)] w-[calc(100%+3.5rem)] opacity-35 sm:block dark:opacity-45"
+            >
+              <ellipse
+                cx="180"
+                cy="220"
+                rx="168"
+                ry="205"
+                fill="none"
+                stroke="url(#heroOrbitGrad)"
+                strokeWidth="1.25"
+                strokeDasharray="6 10"
+              />
+              <defs>
+                <linearGradient id="heroOrbitGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#6366f1" />
+                  <stop offset="50%" stopColor="#0ea5e9" stopOpacity="0.2" />
+                  <stop offset="100%" stopColor="#38bdf8" />
+                </linearGradient>
+              </defs>
+            </motion.svg>
+
             {/* Soft ambient halo behind portrait */}
             <div
               aria-hidden="true"
@@ -218,6 +260,7 @@ export default function Hero() {
               <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
                 B.Sc. CSIT · AI/ML
               </span>
+            </motion.div>
             </motion.div>
           </motion.div>
         </div>

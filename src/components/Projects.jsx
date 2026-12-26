@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { projects } from '../data/portfoliodata'
 import ProjectCard from './ProjectCard'
 import SectionHeading from './SectionHeading'
@@ -21,21 +21,22 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="border-t border-zinc-200/80 py-20 sm:py-24 dark:border-zinc-800/80"
+      className="border-t border-zinc-200/80 bg-zinc-100/55 py-20 sm:py-24 lg:py-28 dark:border-zinc-800/80 dark:bg-zinc-900/35"
     >
       <div className="mx-auto max-w-6xl px-6">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
             eyebrow="Projects"
             title="Selected work & ideas."
             subtitle="A collection of projects spanning web development, software fundamentals, and problem solving."
+            className="mb-0"
           />
 
           {/* Interactive Filter Toggle */}
           <div
             role="group"
             aria-label="Filter projects"
-            className="mb-12 inline-flex self-start rounded-xl border border-zinc-200 bg-white p-1 dark:border-zinc-800 dark:bg-zinc-900"
+            className="inline-flex shrink-0 self-start rounded-xl border border-zinc-200 bg-white p-1 shadow-xs sm:self-end dark:border-zinc-800 dark:bg-zinc-900"
           >
             {filters.map((filter) => {
               const isActive = activeFilter === filter.id
@@ -65,11 +66,23 @@ export default function Projects() {
         </div>
 
         {/* Responsive 2-Column Project Grid */}
-        <div className="grid gap-6 md:grid-cols-2">
-          {visibleProjects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
-          ))}
-        </div>
+        <motion.div layout className="grid gap-6 md:grid-cols-2">
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                layout
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full"
+              >
+                <ProjectCard project={project} index={index} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   )

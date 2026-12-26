@@ -31,7 +31,7 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="border-t border-zinc-200/80 bg-zinc-100/50 dark:border-zinc-800/80 dark:bg-zinc-900/30">
+      <footer className="border-t border-zinc-200/80 bg-white/80 dark:border-zinc-800/80 dark:bg-zinc-950">
         <div className="mx-auto max-w-6xl px-6 py-12">
           <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
             {/* Brand */}
@@ -40,9 +40,11 @@ export default function Footer() {
                 href="#home"
                 className="group inline-flex items-center gap-2.5 focus:outline-none"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 font-display text-xs font-bold tracking-wider text-white transition group-hover:bg-indigo-600 dark:bg-zinc-100 dark:text-zinc-900 dark:group-hover:bg-indigo-400">
-                  {profile.initials}
-                </span>
+                <img
+                  src="/logo.png"
+                  alt={`${profile.name} logo`}
+                  className="h-8 w-8 rounded-lg object-cover shadow-xs ring-1 ring-zinc-200/80 transition-transform duration-300 group-hover:scale-105 dark:ring-zinc-700/80"
+                />
                 <span className="font-display text-sm font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
                   {profile.name}
                 </span>

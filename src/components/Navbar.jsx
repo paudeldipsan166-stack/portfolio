@@ -76,9 +76,11 @@ export default function Navbar({ theme, toggleTheme }) {
           onClick={closeMenu}
           className="group flex items-center gap-2.5 focus:outline-none"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 font-display text-xs font-bold tracking-wider text-white transition group-hover:bg-indigo-600 dark:bg-zinc-100 dark:text-zinc-900 dark:group-hover:bg-indigo-400">
-            {profile.initials}
-          </span>
+          <img
+            src="/logo.png"
+            alt={`${profile.name} logo`}
+            className="h-8 w-8 rounded-lg object-cover shadow-xs ring-1 ring-zinc-200/80 transition-transform duration-300 group-hover:scale-105 dark:ring-zinc-700/80"
+          />
           <span className="font-display text-sm font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
             {profile.name}
           </span>
@@ -118,7 +120,7 @@ export default function Navbar({ theme, toggleTheme }) {
           <motion.button
             type="button"
             whileTap={{ scale: 0.92 }}
-            onClick={toggleTheme}
+            onClick={(event) => toggleTheme(event)}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
             className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border border-zinc-200 bg-white text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
           >

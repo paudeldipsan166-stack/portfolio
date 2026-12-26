@@ -1,6 +1,8 @@
 import { MotionConfig } from 'framer-motion'
+import CursorGlow from './components/CursorGlow'
 import Navbar from './components/Navbar'
 import Hero from './components/hero'
+import TechMarquee from './components/TechMarquee'
 import About from './components/about'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
@@ -14,7 +16,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen">
+      <div className="relative min-h-screen overflow-x-clip">
+        {/* Soft desktop cursor-following spotlight */}
+        <CursorGlow />
+
         {/* Keyboard accessibility: lets Tab users jump straight to content */}
         <a
           href="#main-content"
@@ -27,6 +32,7 @@ export default function App() {
 
         <main id="main-content">
           <Hero />
+          <TechMarquee />
           <About />
           <Skills />
           <Projects />

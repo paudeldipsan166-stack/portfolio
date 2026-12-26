@@ -34,7 +34,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="border-t border-zinc-200/80 py-20 sm:py-24 dark:border-zinc-800/80"
+      className="bg-zinc-100/55 py-20 sm:py-24 lg:py-28 dark:bg-zinc-900/35"
     >
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
@@ -61,13 +61,15 @@ export default function About() {
             </div>
 
             {/* Quick Facts Row */}
-            <div className="mt-4 grid grid-cols-3 gap-3">
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {quickFacts.map((fact) => {
                 const Icon = fact.icon
                 return (
-                  <div
+                  <motion.div
                     key={fact.label}
-                    className="rounded-xl border border-zinc-200 bg-white p-3.5 dark:border-zinc-800 dark:bg-zinc-900"
+                    whileHover={{ y: -3 }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 24 }}
+                    className="rounded-xl border border-zinc-200 bg-white p-3.5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900"
                   >
                     <Icon
                       size={16}
@@ -79,7 +81,7 @@ export default function About() {
                     <p className="mt-0.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                       {fact.value}
                     </p>
-                  </div>
+                  </motion.div>
                 )
               })}
             </div>
