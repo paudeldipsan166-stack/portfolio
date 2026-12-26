@@ -15,9 +15,9 @@ export const profile = {
     'Right now, I focus on full-stack JavaScript development while exploring Artificial Intelligence and Machine Learning—aiming to build thoughtful products that solve real problems.',
   ],
   socials: {
-    github: 'https://github.com/paudeldipsan166-stack', // TODO: Update URL
-    linkedin: 'https://www.linkedin.com/in/dipsan-paudel-7b62b2302/', // TODO: Update URL
-    instagram: 'https://www.instagram.com/paudeldipsan_07/', // TODO: Update URL
+    github: 'https://github.com/paudeldipsan166-stack',
+    linkedin: 'https://www.linkedin.com/in/dipsan-paudel-7b62b2302/',
+    instagram: 'https://www.instagram.com/paudeldipsan_07/',
   },
 }
 
@@ -44,12 +44,12 @@ export const skillCategories = [
   {
     title: 'Programming',
     description: 'Core computer science and problem solving.',
-    skills: ['C', 'C++',],
+    skills: ['C', 'C++'],
   },
   {
     title: 'Database',
     description: 'Designing and querying structured and flexible data.',
-    skills: ['MySQL', ],
+    skills: ['MySQL'],
   },
   {
     title: 'Tools',
@@ -65,26 +65,26 @@ export const currentlyLearning = [
   'REST API Design & Authentication',
 ]
 
-// To add a new project later, just copy one object below and update its fields//
+// To add a new project later, just copy one object below and update its fields
 export const projects = [
   {
     id: 'portfolio',
     title: 'Personal Portfolio Website',
     description:
-      'A modern, responsive developer portfolio featuring dark/light mode, smooth scroll-reveal animations, reusable React components, and a validated contact form.',
+      'A modern, responsive developer portfolio featuring a pull-cord dark/light theme switcher, smooth Framer Motion choreography, reusable React components, and a validated EmailJS contact form.',
     tech: ['React', 'Tailwind CSS', 'Framer Motion', 'Vite'],
-    githubUrl: 'https://githubpaudeldipsan166-stackrname/portfolio',
+    githubUrl: 'https://github.com/paudeldipsan166-stack/portfolio',
     liveUrl: 'https://dipsanpaudel.com.np',
-    image: '', // Optional: add imported image or URL later
+    image: '',
     featured: true,
     accent: 'from-indigo-500/20 via-sky-500/15 to-transparent',
   },
   {
-    id: 'Hospital Management System',
+    id: 'hospital-management-system',
     title: 'Hospital Management System',
     description:
-      'An academic administration platform for managing student records, enrollment details, courses, and grades using structured relational database tables.',
-    tech: ['c programming'],
+      'A console-based hospital administration program built in C to manage patient records, doctor assignments, appointments, and structured file handling efficiently.',
+    tech: ['C Programming'],
     githubUrl: 'https://github.com/paudeldipsan166-stack/Hospital-Mangement-System',
     image: '',
     featured: false,
@@ -96,20 +96,19 @@ export const education = [
   {
     id: 'bsc-csit',
     degree: 'B.Sc. CSIT (Computer Science & Information Technology)',
-    institution: 'Asian School of management and technology', // TODO: Replace with your college
+    institution: 'Asian School of Management and Technology',
     location: 'Kathmandu, Nepal',
-    period: '2082 – Present', // TODO: Update years
+    period: '2082 – Present',
     description:
-      'Studying core computer science foundations including data structures & algorithms, database management systems, operating systems, computer networks, and software engineering.', 
-     
+      'Studying core computer science foundations including data structures & algorithms, database management systems, operating systems, computer networks, and software engineering.',
   },
   {
     id: 'higher-secondary',
     degree: '+2 Science (Higher Secondary Education)',
-    institution: 'Southwestern State College', // TODO: Optional — update or remove
+    institution: 'Southwestern State College',
     location: 'Kathmandu, Nepal',
     period: '2080 – 2082',
     description:
-      'Built strong analytical fundamentals in mathematics, physics, and computer science that prepared me for my undergraduate CSIT degree. Involved in robotics club and build projects for school exhibitions.',
+      'Built strong analytical fundamentals in mathematics, physics, and computer science that prepared me for my undergraduate CSIT degree. Involved in the robotics club and built projects for school exhibitions.',
   },
 ]
