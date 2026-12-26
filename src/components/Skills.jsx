@@ -44,10 +44,20 @@ export default function Skills() {
                 key={category.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -4 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: index * 0.06 }}
-                className="group rounded-2xl border border-zinc-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-300/80 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-500/40"
+                transition={{
+                  duration: 0.45,
+                  delay: index * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 shadow-xs transition-[border-color,box-shadow] duration-300 hover:border-indigo-300/80 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-500/40"
               >
+                {/* Subtle top highlight sheen on hover */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-indigo-500/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700 transition group-hover:bg-indigo-50 group-hover:text-indigo-600 dark:bg-zinc-800 dark:text-zinc-300 dark:group-hover:bg-indigo-500/15 dark:group-hover:text-indigo-400">
                     <Icon size={19} />
@@ -79,9 +89,14 @@ export default function Skills() {
           <motion.article
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -4 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4, delay: skillCategories.length * 0.06 }}
-            className="rounded-2xl border border-indigo-200 bg-linear-to-br from-indigo-50 via-white to-sky-50/70 p-6 shadow-xs dark:border-indigo-500/30 dark:from-indigo-950/40 dark:via-zinc-900 dark:to-sky-950/20"
+            transition={{
+              duration: 0.45,
+              delay: skillCategories.length * 0.06,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="rounded-2xl border border-indigo-200 bg-linear-to-br from-indigo-50 via-white to-sky-50/70 p-6 shadow-xs transition-shadow hover:shadow-md dark:border-indigo-500/30 dark:from-indigo-950/40 dark:via-zinc-900 dark:to-sky-950/20"
           >
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm shadow-indigo-500/25 dark:bg-indigo-500">

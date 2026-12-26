@@ -17,21 +17,46 @@ export default function Education() {
         />
 
         {/* Vertical Timeline */}
-        <div className="relative ml-3 border-l border-zinc-300 pl-8 sm:ml-4 sm:pl-10 dark:border-zinc-700/80">
+        <div className="relative ml-3 pl-8 sm:ml-4 sm:pl-10">
+          {/* Animated timeline rail drawing downward as you scroll */}
+          <motion.span
+            aria-hidden="true"
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute top-0 bottom-0 left-0 w-px origin-top bg-linear-to-b from-indigo-500 via-zinc-300 to-transparent dark:from-indigo-400 dark:via-zinc-700"
+          />
+
           <div className="space-y-8">
             {education.map((item, index) => (
               <motion.article
                 key={item.id}
-                initial={{ opacity: 0, x: -16 }}
+                initial={{ opacity: 0, x: -18 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.45, delay: index * 0.1 }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.12,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="relative"
               >
                 {/* Timeline Circle Icon Node */}
-                <span className="absolute -left-[49px] top-1 flex h-8 w-8 items-center justify-center rounded-full border-4 border-zinc-50 bg-indigo-600 text-white shadow-sm sm:-left-[57px] dark:border-zinc-950 dark:bg-indigo-500">
+                <motion.span
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    type: 'spring',
+                    stiffness: 350,
+                    damping: 22,
+                    delay: index * 0.12 + 0.1,
+                  }}
+                  className="absolute -left-[48px] top-1 flex h-8 w-8 items-center justify-center rounded-full border-4 border-zinc-50 bg-indigo-600 text-white shadow-sm sm:-left-[56px] dark:border-zinc-950 dark:bg-indigo-500"
+                >
                   <GraduationCap size={14} />
-                </span>
+                </motion.span>
 
                 {/* Education Card */}
                 <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-xs transition hover:border-indigo-300/80 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-500/40">

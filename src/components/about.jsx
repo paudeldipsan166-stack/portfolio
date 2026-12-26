@@ -117,7 +117,7 @@ export default function About() {
             </div>
 
             {/* Download CV Button */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8">
               <a
                 href={profile.cvUrl}
                 download
@@ -129,10 +129,6 @@ export default function About() {
                 />
                 Download CV
               </a>
-
-              <span className="text-xs text-zinc-500 dark:text-zinc-500">
-                Place <code className="font-mono">Dipsan-Paudel-CV.pdf</code> inside <code className="font-mono">public/</code>
-              </span>
             </div>
           </motion.div>
         </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Layers } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { projects } from '../data/portfoliodata'
 import ProjectCard from './ProjectCard'
 import SectionHeading from './SectionHeading'
@@ -28,7 +28,7 @@ export default function Projects() {
           <SectionHeading
             eyebrow="Projects"
             title="Selected work & ideas."
-            subtitle="Editable sample projects showcasing full-stack web apps, databases, and AI concepts. Add more anytime in portfoliodata.js."
+            subtitle="A collection of projects spanning web development, software fundamentals, and problem solving."
           />
 
           {/* Interactive Filter Toggle */}
@@ -44,13 +44,20 @@ export default function Projects() {
                   key={filter.id}
                   type="button"
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
+                  className={`relative rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
                     isActive
-                      ? 'bg-zinc-900 text-white shadow-xs dark:bg-zinc-100 dark:text-zinc-900'
+                      ? 'text-white dark:text-zinc-900'
                       : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                   }`}
                 >
-                  {filter.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="projectFilterPill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-zinc-900 shadow-xs dark:bg-zinc-100"
+                    />
+                  )}
+                  <span className="relative z-10">{filter.label}</span>
                 </button>
               )
             })}
@@ -63,14 +70,6 @@ export default function Projects() {
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
-
-        {/* Beginner-friendly reminder on adding projects */}
-        <p className="mt-10 flex items-center justify-center gap-2 text-center text-xs text-zinc-500 dark:text-zinc-500">
-          <Layers size={14} />
-          To add a new project later, append an item to the{' '}
-          <code className="font-mono">projects</code> array in{' '}
-          <code className="font-mono">src/data/portfoliodata.js</code>.
-        </p>
       </div>
     </section>
   )

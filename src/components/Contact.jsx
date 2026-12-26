@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import emailjs from '@emailjs/browser'
 import { motion } from 'framer-motion'
 import {
   AlertCircle,
@@ -63,6 +64,7 @@ export default function Contact() {
   const [formData, setFormData] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'success' | 'error'
+  const [errorMessage, setErrorMessage] = useState('')
   const [copied, setCopied] = useState(false)
 
   // Single change handler for all 4 inputs using computed property name [name]
@@ -104,32 +106,40 @@ export default function Contact() {
     }
 
     setErrors({})
+    setErrorMessage('')
     setStatus('sending')
 
-    try {
-      // Optional EmailJS Integration (see Phase 6 guide below):
-      // 1. Run: npm install @emailjs/browser
-      // 2. Import emailjs at the top: import emailjs from '@emailjs/browser'
-      // 3. Replace the simulated delay below with:
-      //
-      // await emailjs.send(
-      //   import.meta.env.VITE_EMAILJS_SERVICE_ID,
-      //   import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-      //   {
-      //     from_name: formData.name,
-      //     from_email: formData.email,
-      //     subject: formData.subject,
-      //     message: formData.message,
-      //   },
-      //   import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      // )
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 
-      // Demo mode simulation (remove once EmailJS is connected)
-      await new Promise((resolve) => setTimeout(resolve, 900))
+    if (!serviceId || !templateId || !publicKey) {
+      setErrorMessage(
+        'Email service is not configured yet. Add your EmailJS keys to .env and restart the dev server.'
+      )
+      setStatus('error')
+      return
+    }
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: formData.name.trim(),
+          from_email: formData.email.trim(),
+          subject: formData.subject.trim(),
+          message: formData.message.trim(),
+        },
+        { publicKey }
+      )
 
       setStatus('success')
       setFormData(initialForm)
     } catch {
+      setErrorMessage(
+        'Something went wrong while sending your message. Please try again or email me directly.'
+      )
       setStatus('error')
     }
   }
@@ -374,7 +384,7 @@ export default function Contact() {
               >
                 <CheckCircle2 size={18} className="mt-0.5 shrink-0" />
                 <p>
-                  Message validated and sent (demo mode)! Connect EmailJS to receive real emails in your inbox.
+                  Thank you! Your message has been sent. I’ll get back to you soon.
                 </p>
               </div>
             )}
@@ -386,7 +396,8 @@ export default function Contact() {
               >
                 <AlertCircle size={18} className="mt-0.5 shrink-0" />
                 <p>
-                  Something went wrong while sending your message. Please try again or email me directly.
+                  {errorMessage ||
+                    'Something went wrong while sending your message. Please try again or email me directly.'}
                 </p>
               </div>
             )}
