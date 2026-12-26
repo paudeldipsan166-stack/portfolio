@@ -8,7 +8,7 @@ import {
 } from 'framer-motion'
 import { Moon, Sun } from 'lucide-react'
 
-const BASE_CORD_HEIGHT = 48
+const BASE_CORD_HEIGHT = 64
 const MAX_PULL = 64
 const TRIGGER_THRESHOLD = 30
 const CLICK_MOVE_LIMIT = 8
@@ -154,7 +154,7 @@ export default function ThemePullCord({ theme, toggleTheme }) {
   }
 
   return (
-    <div className="pointer-events-none relative h-16 w-11 shrink-0 overflow-visible">
+    <div className="pointer-events-none relative z-30 h-16 w-11 shrink-0 overflow-visible">
       {/* Anchor ring seated cleanly at the top edge of the navbar */}
       <div
         aria-hidden="true"

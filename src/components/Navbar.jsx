@@ -162,7 +162,7 @@ export default function Navbar({ theme, toggleTheme }) {
       <motion.div
         aria-hidden="true"
         style={{ scaleX }}
-        className="h-[2px] origin-left bg-linear-to-r from-indigo-600 via-sky-500 to-indigo-500 dark:from-indigo-400 dark:via-sky-400 dark:to-indigo-400"
+        className="relative z-0 h-[2px] origin-left bg-linear-to-r from-indigo-600 via-sky-500 to-indigo-500 dark:from-indigo-400 dark:via-sky-400 dark:to-indigo-400"
       />
     </header>
   )
